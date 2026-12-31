@@ -1,0 +1,25 @@
+
+# LLM provider SDKs
+openai
+google-genai
+anthropic
+groq
+
+# Environment and configuration
+python-dotenv
+pydantic
+pydantic-settings
+
+# Backend
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+
+# Testing
+pytest
+httpx
+
+# Frontend
+streamlit
