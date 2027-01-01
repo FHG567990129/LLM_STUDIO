@@ -86,7 +86,7 @@ Standardized LLM Response
 - [x] API responses never include the stored key
 - [x] Automated tests for authentication, encryption, database and key routes
 
-**Latest test status:** 125 passed, 1 skipped.
+**Latest test status:** 126 passed
 
 The skipped test is a live Gemini test that requires explicit activation.
 
