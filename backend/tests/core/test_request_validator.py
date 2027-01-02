@@ -23,24 +23,21 @@ def test_temperature_outside_range():
         )
 
 def test_output_tokens_above_application_limit():
-    request = LLMRequest(
-        provider="gemini",
-        prompt="Hello",
-        max_output_tokens=9000,
-    )
-
     with pytest.raises(ValueError):
-        validate_llm_request(request)
+        LLMRequest(
+            provider="gemini",
+            prompt="Hello",
+            max_output_tokens=9000,
+        )
+
 
 def test_empty_model_rejected():
-    request = LLMRequest(
-        provider="gemini",
-        prompt="Hello",
-        model="   ",
-    )
-
     with pytest.raises(ValueError):
-        validate_llm_request(request)
+        LLMRequest(
+            provider="gemini",
+            prompt="Hello",
+            model="   ",
+        )
 
 def test_default_model_is_used_when_model_missing():
     request = LLMRequest(

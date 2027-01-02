@@ -63,15 +63,20 @@ def test_generate_llm_response_success(monkeypatch):
 
 
 def test_generate_llm_response_rejects_invalid_request():
-    request = LLMRequest(
-        provider="gemini",
-        prompt="Explain AI",
-        max_output_tokens=9000,
-    )
+    with pytest.raises(ValueError):
+        LLMRequest(
+            provider="gemini",
+            prompt="Explain AI",
+            max_output_tokens=9000,
+        )
 
     with pytest.raises(ValueError):
         generate_llm_response(
-            request=request,
+           LLMRequest=LLMRequest(
+                provider="gemini",
+                prompt="Explain AI",
+                max_output_tokens=9000,
+            ),
             api_key="fake-test-key",
         )
 

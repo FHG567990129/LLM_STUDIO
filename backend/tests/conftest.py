@@ -8,11 +8,10 @@ from sqlalchemy.pool import StaticPool
 
 from app.main import app
 from app.db.database import Base, get_db
-from app.db.models import User, APIKey
 
 
 @pytest.fixture
-def client():
+def testing_session_factory():
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
@@ -27,8 +26,27 @@ def client():
         bind=engine,
     )
 
+    yield TestingSession
+
+    Base.metadata.drop_all(bind=engine)
+    engine.dispose()
+
+
+@pytest.fixture
+def db_session(testing_session_factory):
+    db = testing_session_factory()
+
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+@pytest.fixture
+def client(testing_session_factory):
     def override_get_db():
-        db = TestingSession()
+        db = testing_session_factory()
+
         try:
             yield db
         finally:
@@ -40,5 +58,3 @@ def client():
         yield test_client
 
     app.dependency_overrides.clear()
-    Base.metadata.drop_all(bind=engine)
-    engine.dispose()

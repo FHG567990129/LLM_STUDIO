@@ -9,6 +9,7 @@ from app.db.database import Base
 
 if TYPE_CHECKING:
     from app.db.models.api_key import APIKey
+    from app.db.models.usage_log import UsageLog
 
 
 class User(Base):
@@ -49,3 +50,9 @@ class User(Base):
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
+
+    usage_logs: Mapped[list["UsageLog"]] = relationship(
+    back_populates="user",
+    cascade="all, delete-orphan",
+    passive_deletes=True,
+)
